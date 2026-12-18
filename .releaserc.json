@@ -32,12 +32,12 @@
             {"type": "perf", "section": "Performance Improvements"},
             {"type": "revert", "section": "Reverts"},
             {"type": "refactor", "section": "Code Refactoring"},
-            {"type": "docs", "section": "Documentation", "hidden": false},
-            {"type": "style", "section": "Styles", "hidden": true},
-            {"type": "chore", "section": "Miscellaneous Chores", "hidden": true},
-            {"type": "test", "section": "Tests", "hidden": true},
-            {"type": "build", "section": "Build System", "hidden": true},
-            {"type": "ci", "section": "Continuous Integration", "hidden": true}
+            {"type": "docs", "section": "Documentation", "effect": "changelog"},
+            {"type": "style", "section": "Styles", "effect": "hidden"},
+            {"type": "chore", "section": "Miscellaneous Chores", "effect": "hidden"},
+            {"type": "test", "section": "Tests", "effect": "hidden"},
+            {"type": "build", "section": "Build System", "effect": "hidden"},
+            {"type": "ci", "section": "Continuous Integration", "effect": "hidden"}
           ]
         }
       }
@@ -51,7 +51,8 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "bash ./update-pom-version.sh ${nextRelease.version}"
+        "prepareCmd": "bash ./update-pom-version.sh ${nextRelease.version}",
+        "successCmd": "echo new_release_published=true >> \"$GITHUB_OUTPUT\""
       }
     ],
     [
